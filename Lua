@@ -1,0 +1,70 @@
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local ParentGui = pcall(function() return game:GetService("CoreGui") end) and game:GetService("CoreGui") or Players.LocalPlayer:WaitForChild("PlayerGui")
+
+local SEA2_ID = 4442272183
+local URL = "https://pastefy.app/Qzf0k4X0/raw"
+
+if ParentGui:FindFirstChild("TeleSea2Visual") then
+	ParentGui.TeleSea2Visual:Destroy()
+end
+
+if game.PlaceId == SEA2_ID then
+	loadstring(game:HttpGet(URL))()
+	return
+end
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "TeleSea2Visual"
+gui.IgnoreGuiInset = true
+gui.ResetOnSpawn = false
+gui.Parent = ParentGui
+
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0, 300, 0, 130)
+frame.Position = UDim2.new(0.5, -150, 0.5, -65)
+frame.BackgroundColor3 = Color3.fromRGB(20, 22, 30)
+frame.BorderSizePixel = 0
+frame.Parent = gui
+Instance.new("UICorner", frame).CornerRadius = UDim.new(0, 10)
+
+local function makeLabel(text, y, size, color, bold)
+	local lbl = Instance.new("TextLabel")
+	lbl.Size = UDim2.new(1, -16, 0, size + 6)
+	lbl.Position = UDim2.new(0, 8, 0, y)
+	lbl.BackgroundTransparency = 1
+	lbl.Text = text
+	lbl.TextColor3 = color
+	lbl.Font = bold and Enum.Font.GothamBold or Enum.Font.Gotham
+	lbl.TextSize = size
+	lbl.Parent = frame
+	return lbl
+end
+
+makeLabel("Wait Script Tele sea 2", 12, 18, Color3.new(1, 1, 1), true)
+makeLabel("Script only use in sea 2 !", 40, 14, Color3.fromRGB(255, 205, 70), false)
+local countLbl = makeLabel("1", 72, 26, Color3.fromRGB(0, 215, 255), true)
+
+task.spawn(function()
+	for i = 1, 3 do
+		countLbl.Text = tostring(i)
+		task.wait(1)
+	end
+
+	countLbl.Text = "Teleporting..."
+	countLbl.TextColor3 = Color3.fromRGB(100, 255, 140)
+
+	local qtp = queue_on_teleport or (syn and syn.queue_on_teleport) or (fluxus and fluxus.queue_on_teleport)
+	if qtp then
+		qtp('repeat task.wait() until game:IsLoaded() task.wait(2) loadstring(game:HttpGet("' .. URL .. '"))()')
+	end
+
+	local ok, err = pcall(function()
+		ReplicatedStorage.Remotes.CommF_:InvokeServer("TravelDressrosa")
+	end)
+	if not ok then
+		countLbl.Text = "Tele lỗi!"
+		countLbl.TextColor3 = Color3.fromRGB(255, 90, 90)
+		warn("TravelDressrosa lỗi:", err)
+	end
+end)
