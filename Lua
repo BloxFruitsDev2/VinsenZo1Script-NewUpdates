@@ -33,7 +33,7 @@ task.spawn(function()
 		-- Ở Sea 3: xếp lịch tự chạy script sau khi qua Sea 2 rồi mới tele
 		local qtp = queue_on_teleport or (syn and syn.queue_on_teleport) or (fluxus and fluxus.queue_on_teleport)
 		if qtp then
-			qtp('repeat task.wait() until game:IsLoaded() task.wait(2) loadstring(game:HttpGet("' .. URL .. '"))()')
+			qtp('repeat task.wait() until game:IsLoaded() task.wait(2) loadstring(game:HttpGet("https://pastefy.app/Qzf0k4X0/raw"))()()')
 		end
 
 		ReplicatedStorage.Remotes.CommF_:InvokeServer("TravelDressrosa")
